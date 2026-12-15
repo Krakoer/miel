@@ -1,0 +1,294 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/nunito';
+
+:root {
+	--cream: #fff8e9;
+	--paper: #fffdf6;
+	--honey-50: #fff3d1;
+	--honey-100: #ffe7a6;
+	--honey: #f6b42c;
+	--honey-deep: #e08a12;
+	--amber: #b66a10;
+	--brown: #4a2c12;
+	--brown-soft: #7d5a3a;
+	--pink-50: #ffeef2;
+	--pink: #f58fa8;
+	--pink-deep: #c94a6c;
+	--lavender-50: #f2edfc;
+	--lavender: #a68bdc;
+	--lavender-deep: #6b4fb0;
+	--sage-50: #ecf6e4;
+	--sage: #86bb6c;
+	--sage-deep: #3f7a2a;
+
+	--radius: 22px;
+	--radius-sm: 12px;
+	--shadow: 0 2px 0 rgba(182, 106, 16, 0.12), 0 10px 30px -12px rgba(150, 90, 20, 0.35);
+	--shadow-sm: 0 1px 0 rgba(182, 106, 16, 0.15), 0 4px 12px -6px rgba(150, 90, 20, 0.3);
+
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	--font-body: 'Nunito Variable', system-ui, sans-serif;
+
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--cream);
+	/* soft honeycomb */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23f2cf7c' stroke-opacity='.35' stroke-width='1.5'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16z'/%3E%3Cpath d='M28 64v33M0 48v49M56 48v49'/%3E%3C/g%3E%3C/svg%3E");
+	background-attachment: fixed;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font-body);
+	font-size: 16px;
+	line-height: 1.5;
+	color: var(--brown);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-variation-settings: 'SOFT' 100, 'WONK' 1;
+	line-height: 1.15;
+	margin: 0;
+	color: var(--brown);
+}
+
+h1 {
+	font-size: clamp(2rem, 4vw, 2.75rem);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+h2 {
+	font-size: 1.4rem;
+	font-weight: 650;
+}
+
+a {
+	color: var(--amber);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+	--bg: var(--honey);
+	--fg: var(--brown);
+	--edge: var(--honey-deep);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45em;
+	padding: 0.6em 1.15em;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bg);
+	color: var(--fg);
+	font: inherit;
+	font-weight: 800;
+	text-decoration: none;
+	cursor: pointer;
+	box-shadow: 0 3px 0 var(--edge);
+	transition:
+		transform 0.12s ease,
+		box-shadow 0.12s ease,
+		filter 0.12s ease;
+	white-space: nowrap;
+}
+
+.btn:hover {
+	filter: brightness(1.05);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 0 var(--edge);
+}
+
+.btn:active {
+	transform: translateY(2px);
+	box-shadow: 0 1px 0 var(--edge);
+}
+
+.btn:focus-visible,
+.chip:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+	outline: 3px solid var(--lavender);
+	outline-offset: 2px;
+}
+
+.btn.small {
+	padding: 0.35em 0.85em;
+	font-size: 0.875rem;
+}
+
+.btn.ghost {
+	--bg: var(--paper);
+	--edge: var(--honey-100);
+	--fg: var(--amber);
+	border: 2px solid var(--honey-100);
+	box-shadow: none;
+}
+
+.btn.ghost:hover {
+	background: var(--honey-50);
+	box-shadow: none;
+}
+
+.btn.pink {
+	--bg: var(--pink-50);
+	--fg: var(--pink-deep);
+	--edge: #f6c3cf;
+}
+
+.btn.sage {
+	--bg: var(--sage-50);
+	--fg: var(--sage-deep);
+	--edge: #c3e0b4;
+}
+
+.btn.lavender {
+	--bg: var(--lavender-50);
+	--fg: var(--lavender-deep);
+	--edge: #d8ccf3;
+}
+
+.btn.danger {
+	--bg: var(--pink-deep);
+	--fg: white;
+	--edge: #8f2b47;
+}
+
+.link-btn {
+	background: none;
+	border: 0;
+	padding: 0;
+	font: inherit;
+	color: var(--brown-soft);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+/* ---------- Forms ---------- */
+
+label {
+	font-weight: 700;
+	font-size: 0.9rem;
+	color: var(--brown-soft);
+}
+
+input,
+textarea,
+select {
+	font: inherit;
+	color: var(--brown);
+	background: white;
+	border: 2px solid var(--honey-100);
+	border-radius: var(--radius-sm);
+	padding: 0.55em 0.8em;
+	width: 100%;
+	transition: border-color 0.15s;
+}
+
+input:hover,
+textarea:hover {
+	border-color: var(--honey);
+}
+
+textarea {
+	resize: vertical;
+	min-height: 4.5em;
+}
+
+.field {
+	display: grid;
+	gap: 0.3rem;
+}
+
+/* ---------- Surfaces ---------- */
+
+.card {
+	background: var(--paper);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 1.25rem 1.4rem;
+	position: relative;
+}
+
+.muted {
+	color: var(--brown-soft);
+}
+
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.error-msg {
+	background: var(--pink-50);
+	color: var(--pink-deep);
+	border-radius: var(--radius-sm);
+	padding: 0.6rem 0.9rem;
+	font-weight: 700;
+}
+
+/* ---------- Pills ---------- */
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0.2em 0.7em;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+.pill.honey {
+	background: var(--honey-50);
+	color: var(--amber);
+}
+
+.pill.pink {
+	background: var(--pink-50);
+	color: var(--pink-deep);
+}
+
+.pill.lavender {
+	background: var(--lavender-50);
+	color: var(--lavender-deep);
+}
+
+.pill.sage {
+	background: var(--sage-50);
+	color: var(--sage-deep);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
