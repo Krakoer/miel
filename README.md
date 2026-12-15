@@ -31,6 +31,19 @@ After rebuilding `build/`, restart `npm start` right away: a running server
 mixes old and new files and answers with 500 errors. `MIEL_BUILD_DIR=/tmp/x`
 builds somewhere else instead.
 
+## Deployment (VPS)
+
+Runs at https://miel.portfolio-online.ovh, **reachable only from the Headscale VPN**:
+Headscale's DNS (`extra_records` in `/opt/stacks/headscale/config/config.yaml`)
+points the name at the VPS's VPN address, and Traefik's `vpn-only` middleware
+refuses everyone else. There is no public DNS record, on purpose.
+
+- Stack: `/opt/stacks/miel` (shows up in Dockge): `compose.yaml` (copy of
+  `deploy/compose.yaml`), `app/` (source, built by Docker), `data/miel.db`.
+- Redeploy after a change: `deploy/deploy.sh`. It sends the source, rebuilds and
+  restarts the container; `data/` on the VPS is never touched.
+- Backup on the VPS: `sqlite3 /opt/stacks/miel/data/miel.db ".backup /somewhere/miel.db"`.
+
 ## How it works
 
 - **Orders**: one colleague, one or more honeys, an optional note. Delivery

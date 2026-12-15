@@ -1,0 +1,36 @@
+# Stack for the VPS: /opt/stacks/miel/compose.yaml (source in ./app, database in ./data).
+# Reachable only from the Headscale VPN: Headscale's DNS points the name at the
+# VPS's VPN address and the vpn-only middleware refuses everyone else.
+name: miel
+services:
+  miel:
+    build: ./app
+    image: miel:local
+    container_name: miel
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    expose:
+      - 3000
+    networks:
+      - proxy
+    environment:
+      ORIGIN: https://miel.portfolio-online.ovh
+      TZ: Europe/Paris
+    volumes:
+      - ./data:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.miel.rule=Host(`miel.portfolio-online.ovh`)
+      - traefik.http.routers.miel.entrypoints=websecure
+      - traefik.http.routers.miel.tls.certresolver=dnsResolver
+      - traefik.http.routers.miel.middlewares=vpn-only@file
+      - traefik.http.services.miel.loadbalancer.server.port=3000
+networks:
+  proxy:
+    external: true
